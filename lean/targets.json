@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082949-5606-BergmanQ19Q16NoncommutativeDimensionBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be an algebraically closed field of arbitrary characteristic and let \\(R\\) be a finite-dimensional associative nilpotent \\(F\\)-algebra whose multiplication need not commute. Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\), and let \\(n\\) be a positive integer. Suppose that\n\\[\n  v^n\\ne 0\\qquad\\text{for every }v\\in V\\setminus\\{0\\}.\n\\]\nMust the inequality\n\\[\n  \\dim_F R\\ge n\\,\\dim_F V\n\\]\nhold?",
+          "title": "Bergman’s Question 19: The Dimension Bound of Question 16 Without Commutativity",
+          "value": "The question tests whether associativity and nilpotence suffice for the dimension bound over algebraically closed fields. It relates nonvanishing powers on a linear subspace to the dimension required to accommodate that subspace in the ambient algebra."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 为任意特征的代数闭域，\\(R\\) 为有限维结合幂零 \\(F\\)-代数，乘法无须满足交换律。设 \\(V\\) 是 \\(R\\) 的一个 \\(F\\)-线性子空间，\\(n\\) 为正整数。假设\n\\[\n  v^n\\ne 0\\qquad\\bigl(v\\in V\\setminus\\{0\\}\\bigr).\n\\]\n是否必有\n\\[\n  \\dim_F R\\ge n\\,\\dim_F V?\n\\]",
+          "title": "伯格曼第 19 题：去掉交换律后的第 16 题维数下界",
+          "value": "这道题检验在代数闭域上，结合性与幂零性是否足以推出原维数下界。该下界将一个线性子空间上指定次幂的非零性与整个代数的维数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, Question 19, printed and PDF p. 8, dropping commutativity in Question 16 (p. 7) over an algebraically closed field. Conventions 2, p. 2, supplies the associative, possibly nonunital algebra convention.",
+        "path": "README.md",
+        "prior_credit": "Bergman posed the question in the 2012 preprint. TrureTuring’s BergmanInfiniteFieldRefutation.result gives a three-dimensional associative commutative rational algebra that refutes the field-condition branch of Question 19 at exponent two. Over an algebraically closed field its defining quadratic form \\(a^2+b^2\\) has a nonzero zero, so the extended subspace fails the power hypothesis here.",
+        "revision": "f11e84eb8dd2265e03ac98415d30dabd55e83b50",
+        "sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6"
+      },
+      "state": "preparing",
+      "target_digest": "9cf35c63d49ee8e71d56ede856debf701ec6e473f586a804b2e996353832957b"
+    }
+  }
 }
