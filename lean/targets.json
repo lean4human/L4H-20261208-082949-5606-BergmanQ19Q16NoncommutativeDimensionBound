@@ -24,6 +24,30 @@
           "value": "这道题检验在代数闭域上，结合性与幂零性是否足以推出原维数下界。该下界将一个线性子空间上指定次幂的非零性与整个代数的维数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "For n=1 the fold returns x and the inequality is monotonicity of dimension for a subspace. For V=0 the lower bound is zero. A common product length of one corresponds to k=0 and forces R=0.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is n * finrank F V ≤ finrank F R, with both dimensions over F.",
+          "correspondence": "The bilinear multiplication, common positive product length, all nonzero vectors in a linear subspace, positive exponent fold and the two finite dimensions account for all mathematical clauses of the posed branch.",
+          "definitions": "The curried linear map is an F-bilinear multiplication on the F-vector space R. Associativity makes the right fold a product independent of bracketing. A list of length k and a final factor encode k+1 factors. Submodule F R models a linear subspace.",
+          "hypotheses": "The base field is algebraically closed in arbitrary characteristic. The ambient algebra is finite-dimensional, associative and nilpotent with one common product length. V is an F-linear subspace and every nonzero member has nonzero nth power for the positive integer n.",
+          "reviewer": "site-review-h4zyxv1qP09lyzmfpGOQMWylhFVmH06TW-bd1GYy10s",
+          "scope": "The branch of Question 19 that drops commutativity from Question 16. Algebraic closedness and associativity are retained, with arbitrary characteristic and no unit requirement.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Questions 16 and 19, pp. 7–8, Conventions 2, p. 2, and the definition of nilpotence on p. 1."
+        },
+        "dependencies": "The frozen target uses only pinned Mathlib. Bergman’s Lemma 3 gives dim_F V^i ≥ dim_F V for 1≤i≤n, where V^i is spanned by i-fold products. These spaces can intersect, so the inequalities for individual degrees do not establish the ambient dimension bound.",
+        "domains": "Algebraically closed fields of arbitrary characteristic, finite-dimensional associative possibly nonunital F-algebras, their F-linear subspaces, and positive integer exponents.",
+        "evidence": {
+          "audit_sha256": "d408a88656633b0285ff829c296f18008dc2d0e582b6ffbf993691b928f1ec17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16e366f37ae33aef3191a3f69e38b9f2653eb93aeae1dffcf116709bb0dfbcec"
+        },
+        "nonvacuity": "For any algebraically closed F and n≥1, the ideal (t) in F[t]/(t^(n+1)) has dimension n and common zero-product length n+1. The line F t has nonzero nth powers on all its nonzero vectors and attains equality.",
+        "preparer": "site-publication-f11e84eb8dd2265e03ac98415d30dabd55e83b50",
+        "reviewer": "site-review-h4zyxv1qP09lyzmfpGOQMWylhFVmH06TW-bd1GYy10s",
+        "source_sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6",
+        "target_digest": "9cf35c63d49ee8e71d56ede856debf701ec6e473f586a804b2e996353832957b"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "f11e84eb8dd2265e03ac98415d30dabd55e83b50",
         "sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9cf35c63d49ee8e71d56ede856debf701ec6e473f586a804b2e996353832957b"
     }
   }

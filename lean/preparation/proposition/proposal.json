@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(F\\) be an algebraically closed field of arbitrary characteristic and let \\(R\\) be a finite-dimensional associative nilpotent \\(F\\)-algebra whose multiplication need not commute.",
+      "id": "base-algebra",
+      "lean_fragment": "∀ (F : Type u) [Field F] [IsAlgClosed F]\n    (R : Type v) [AddCommGroup R] [Module F R] [FiniteDimensional F R]\n    (mul : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z : R, mul (mul x y) z = mul x (mul y z)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means there is a single positive integer \\(N\\) for which\n\\[\n  r_1\\cdots r_N=0\\qquad\\text{for all }r_1,\\ldots,r_N\\in R.\n\\]",
+      "id": "common-nilpotence",
+      "lean_fragment": "∃ k : ℕ, ∀ (xs : List R) (z : R), xs.length = k →\n    xs.foldr (fun x y => mul x y) z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\), and let \\(n\\) be a positive integer. Suppose that\n\\[\n  v^n\\ne 0\\qquad\\text{for every }v\\in V\\setminus\\{0\\}.\n\\]",
+      "id": "nonvanishing-powers",
+      "lean_fragment": "∀ (V : Submodule F R) (n : ℕ), 0 < n →\n      (∀ x ∈ V, x ≠ 0 →\n        (List.replicate (n - 1) x).foldr (fun y z => mul y z) x ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the inequality\n\\[\n  \\dim_F R\\ge n\\,\\dim_F V\n\\]\nhold?",
+      "id": "ambient-dimension-bound",
+      "lean_fragment": "n * Module.finrank F V ≤ Module.finrank F R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f11e84eb8dd2265e03ac98415d30dabd55e83b50",
+  "reading": {
+    "en": {
+      "contribution": "This branch tests the dimension bound of Question 16 with the commutativity hypothesis removed, while keeping algebraic closedness, associativity and global nilpotence.",
+      "credit": "George M. Bergman posed this branch in arXiv:1206.0326v1 (1 June 2012) and retained it in v2 (2 January 2013), §4, Questions 16 and 19. The pinned TrureTuring rational model answers the relaxed field branch. Using that multiplication over an algebraically closed field produces a nonzero square-zero vector in the displayed subspace.",
+      "motivation": "Bergman considers how the dimension of a subspace on which a fixed positive power is everywhere nonzero away from zero constrains the dimension of the ambient nilpotent algebra.",
+      "statement": "Let \\(F\\) be an algebraically closed field of arbitrary characteristic and let \\(R\\) be a finite-dimensional associative nilpotent \\(F\\)-algebra whose multiplication need not commute. Let \\(V\\) be an \\(F\\)-linear subspace of \\(R\\), and let \\(n\\) be a positive integer. Suppose that\n\\[\n  v^n\\ne 0\\qquad\\text{for every }v\\in V\\setminus\\{0\\}.\n\\]\nMust the inequality\n\\[\n  \\dim_F R\\ge n\\,\\dim_F V\n\\]\nhold?",
+      "title": "Bergman’s Question 19: The Dimension Bound of Question 16 Without Commutativity"
+    },
+    "zh": {
+      "contribution": "这个分支保留代数闭性、结合性和整个代数的幂零性，去掉交换律后考察第 16 题的维数下界。",
+      "credit": "George M. Bergman 于 2012 年 6 月 1 日在 arXiv:1206.0326v1 提出该分支，并在 2013 年 1 月 2 日的 v2 第 4 节第 16、19 题保留。固定提交中的 TrureTuring 有理数域模型回答放宽域条件的分支。在代数闭域上采用同一乘法时，所用子空间含有非零的平方为零向量。",
+      "motivation": "伯格曼从弗罗贝尼乌斯幂映射的维数问题出发，考察子空间全体非零向量的指定次幂都非零时，整个幂零代数的维数须满足什么下界。",
+      "statement": "设 \\(F\\) 为任意特征的代数闭域，\\(R\\) 为有限维结合幂零 \\(F\\)-代数，乘法无须满足交换律。设 \\(V\\) 是 \\(R\\) 的一个 \\(F\\)-线性子空间，\\(n\\) 为正整数。假设\n\\[\n  v^n\\ne 0\\qquad\\bigl(v\\in V\\setminus\\{0\\}\\bigr).\n\\]\n是否必有\n\\[\n  \\dim_F R\\ge n\\,\\dim_F V?\n\\]",
+      "title": "伯格曼第 19 题：去掉交换律后的第 16 题维数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082949-5606-BergmanQ19Q16NoncommutativeDimensionBound",
+  "review_scope": {
+    "boundary_cases": "For n=1 the fold returns x and the inequality is monotonicity of dimension for a subspace. For V=0 the lower bound is zero. A common product length of one corresponds to k=0 and forces R=0.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is n * finrank F V ≤ finrank F R, with both dimensions over F.",
+      "correspondence": "The bilinear multiplication, common positive product length, all nonzero vectors in a linear subspace, positive exponent fold and the two finite dimensions account for all mathematical clauses of the posed branch.",
+      "definitions": "The curried linear map is an F-bilinear multiplication on the F-vector space R. Associativity makes the right fold a product independent of bracketing. A list of length k and a final factor encode k+1 factors. Submodule F R models a linear subspace.",
+      "hypotheses": "The base field is algebraically closed in arbitrary characteristic. The ambient algebra is finite-dimensional, associative and nilpotent with one common product length. V is an F-linear subspace and every nonzero member has nonzero nth power for the positive integer n.",
+      "reviewer": "site-review-h4zyxv1qP09lyzmfpGOQMWylhFVmH06TW-bd1GYy10s",
+      "scope": "The branch of Question 19 that drops commutativity from Question 16. Algebraic closedness and associativity are retained, with arbitrary characteristic and no unit requirement.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Questions 16 and 19, pp. 7–8, Conventions 2, p. 2, and the definition of nilpotence on p. 1."
+    },
+    "dependencies": "The frozen target uses only pinned Mathlib. Bergman’s Lemma 3 gives dim_F V^i ≥ dim_F V for 1≤i≤n, where V^i is spanned by i-fold products. These spaces can intersect, so the inequalities for individual degrees do not establish the ambient dimension bound.",
+    "domains": "Algebraically closed fields of arbitrary characteristic, finite-dimensional associative possibly nonunital F-algebras, their F-linear subspaces, and positive integer exponents.",
+    "nonvacuity": "For any algebraically closed F and n≥1, the ideal (t) in F[t]/(t^(n+1)) has dimension n and common zero-product length n+1. The line F t has nonzero nth powers on all its nonzero vectors and attains equality.",
+    "preparer": "site-publication-f11e84eb8dd2265e03ac98415d30dabd55e83b50",
+    "reviewer": "site-review-h4zyxv1qP09lyzmfpGOQMWylhFVmH06TW-bd1GYy10s",
+    "source_sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6",
+    "target_digest": "9cf35c63d49ee8e71d56ede856debf701ec6e473f586a804b2e996353832957b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, Question 19, printed and PDF p. 8, dropping commutativity in Question 16 (p. 7) over an algebraically closed field. Conventions 2, p. 2, supplies the associative, possibly nonunital algebra convention.",
+    "path": "README.md",
+    "prior_credit": "Bergman posed the question in the 2012 preprint. TrureTuring’s BergmanInfiniteFieldRefutation.result gives a three-dimensional associative commutative rational algebra that refutes the field-condition branch of Question 19 at exponent two. Over an algebraically closed field its defining quadratic form \\(a^2+b^2\\) has a nonzero zero, so the extended subspace fails the power hypothesis here.",
+    "revision": "f11e84eb8dd2265e03ac98415d30dabd55e83b50",
+    "sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6"
+  },
+  "source_digest": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6",
+  "sources": {
+    "README.md": {
+      "sha256": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.IsAlgClosed.Basic\nimport Mathlib.LinearAlgebra.BilinearMap\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\n\nuniverse u v\n\n/-- Every product of one common positive length vanishes.\nA list of length `k` contributes `k` factors before the last factor `z`. -/\ndef bergmanQ19Q16Nilpotent {F : Type u} {R : Type v}\n    [Field F] [AddCommGroup R] [Module F R]\n    (mul : R →ₗ[F] R →ₗ[F] R) : Prop :=\n  ∃ k : ℕ, ∀ (xs : List R) (z : R), xs.length = k →\n    xs.foldr (fun x y => mul x y) z = 0\n\n/-- Bergman's Question 19 applied to the dimension bound of Question 16.\nFor positive `n`, folding `n - 1` copies onto the last copy gives the\n`n`th power using multiplication alone. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [IsAlgClosed F]\n    (R : Type v) [AddCommGroup R] [Module F R] [FiniteDimensional F R]\n    (mul : R →ₗ[F] R →ₗ[F] R),\n    (∀ x y z : R, mul (mul x y) z = mul x (mul y z)) →\n    bergmanQ19Q16Nilpotent mul →\n    ∀ (V : Submodule F R) (n : ℕ), 0 < n →\n      (∀ x ∈ V, x ≠ 0 →\n        (List.replicate (n - 1) x).foldr (fun y z => mul y z) x ≠ 0) →\n      n * Module.finrank F V ≤ Module.finrank F R\n",
+    "state": "preparing",
+    "target_digest": "9cf35c63d49ee8e71d56ede856debf701ec6e473f586a804b2e996353832957b"
+  },
+  "target_id": "proposition"
+}

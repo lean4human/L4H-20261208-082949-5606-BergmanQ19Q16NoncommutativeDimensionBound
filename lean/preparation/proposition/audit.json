@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All characteristics and the zero algebra are included.",
+      "clause": "base-algebra",
+      "conclusion": "The bound extends to every such nilpotent associative algebra, including commutative instances.",
+      "definitions": "The field and vector space use separate universes. The curried LinearMap requires F-linearity in both variables.",
+      "dependencies": "Mathlib FieldTheory.IsAlgClosed.Basic, LinearAlgebra.BilinearMap and LinearAlgebra.FiniteDimensional.Defs.",
+      "hypotheses": "Associativity holds on all triples. Characteristic is unrestricted. The multiplication data carry no unit or commutation law.",
+      "nonvacuity": "The positive-degree ideal in F[t]/(t^(n+1)) is admissible over every algebraically closed F.",
+      "quantifiers": "Every algebraically closed F and every finite-dimensional F-vector space R with an associative bilinear multiplication.",
+      "scope_and_credit": "The branch of Question 19 that drops commutativity from Question 16. Algebraic closedness and associativity are retained, with arbitrary characteristic and no unit requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the fold returns z, so the length-one case is available exactly for the zero algebra.",
+      "clause": "common-nilpotence",
+      "conclusion": "The source and Lean express the same uniform nilpotence condition.",
+      "definitions": "The right fold multiplies the k listed factors before the last factor z. Associativity identifies these products with the products used to span the algebra power.",
+      "dependencies": "List.foldr and the associativity hypothesis give the common-length interpretation.",
+      "hypotheses": "Global nilpotence is an implication premise. The span of all products of the chosen length is zero exactly when every such product is zero.",
+      "nonvacuity": "Every product of n+1 elements in the ideal (t) of F[t]/(t^(n+1)) vanishes.",
+      "quantifiers": "One length k+1 is chosen before all lists of length k and all last factors.",
+      "scope_and_credit": "Bergman v2 p. 1 supplies the global nilpotence definition and Conventions 2 supplies associativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the power is x. At n=2 it is mul x x. V=0 is admitted.",
+      "clause": "nonvanishing-powers",
+      "conclusion": "The universal nonvanishing hypothesis on V agrees with Question 16.",
+      "definitions": "The fold uses n−1 listed copies of x and a last copy, giving x^n by associativity.",
+      "dependencies": "The independent Lean check expands both boundary powers and finds a nonzero square-zero vector when the pinned rational model is used over an algebraically closed F.",
+      "hypotheses": "Membership in V and x≠0 are required before testing the nth power.",
+      "nonvacuity": "For a≠0, the nth power of a t in F[t]/(t^(n+1)) is a^n t^n≠0.",
+      "quantifiers": "For every F-linear subspace V and positive n, the hypothesis covers every nonzero x in V.",
+      "scope_and_credit": "Question 16 supplies this hypothesis. The contracted semigroup examples answering Question 15 have a nonzero vector with zero nth power in the displayed spans.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the fold returns x and the inequality is monotonicity of dimension for a subspace. For V=0 the lower bound is zero. A common product length of one corresponds to k=0 and forces R=0.",
+      "clause": "ambient-dimension-bound",
+      "conclusion": "The affirmative proposition is n * finrank F V ≤ finrank F R, with both dimensions over F.",
+      "definitions": "The subtype V is finite-dimensional because R is finite-dimensional. Both finranks use the same F.",
+      "dependencies": "The frozen target uses only pinned Mathlib. Bergman’s Lemma 3 gives dim_F V^i ≥ dim_F V for 1≤i≤n, where V^i is spanned by i-fold products. These spaces can intersect, so the inequalities for individual degrees do not establish the ambient dimension bound.",
+      "hypotheses": "The coefficient n is the positive exponent quantified in the power hypothesis.",
+      "nonvacuity": "For any algebraically closed F and n≥1, the ideal (t) in F[t]/(t^(n+1)) has dimension n and common zero-product length n+1. The line F t has nonzero nth powers on all its nonzero vectors and attains equality.",
+      "quantifiers": "The inequality is asserted for every choice satisfying the preceding hypotheses.",
+      "scope_and_credit": "Question 16 supplies the bound and Question 19 removes the commutation hypothesis. The fixed TrureTuring refutation uses F=ℚ and addresses the relaxed field condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16e366f37ae33aef3191a3f69e38b9f2653eb93aeae1dffcf116709bb0dfbcec",
+  "repository": "lean4human/L4H-20261208-082949-5606-BergmanQ19Q16NoncommutativeDimensionBound",
+  "reviewer_operation": "site-review-h4zyxv1qP09lyzmfpGOQMWylhFVmH06TW-bd1GYy10s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 19 asks to drop commutativity in Question 16 and separately raises relaxing the field condition. The frozen manuscript, published Chinese translation and Lean target retain algebraic closedness along with finite dimensionality, associativity, common nilpotence, linearity of V and universal positive-power nonvanishing on V away from zero. The two folds encode positive lengths k+1 and n. The natural-number inequality has the affirmative direction in Question 16. The related rational and semigroup disproofs have different hypotheses.",
+  "source_digest": "d2ad52c907d5ed68612b87cf25e2d6df5db743fb46fa4388c0764e86101272f6",
+  "target_id": "proposition"
+}
